@@ -1,10 +1,10 @@
-defaultNamespace: csi-driver-nfs
+defaultNamespace: minio
 
 helm:
-  chart: csi-driver-nfs
-  repo: https://raw.githubusercontent.com/kubernetes-csi/csi-driver-nfs/master/charts
-  version: v4.9.0
-  releaseName: csi-driver-nfs-v4-1732149784
+  chart: tenant
+  repo: https://operator.min.io
+  version: v7.1.1
+  releaseName: minio-tenant
   valuesFiles:
     - values.yaml
 
