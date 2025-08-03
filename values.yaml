@@ -1,0 +1,119 @@
+ingress:
+  api:
+    annotations:
+      traefik.ingress.kubernetes.io/service.serversscheme: https
+      traefik.ingress.kubernetes.io/service.serverstransport.insecureSkipVerify: 'true'
+    enabled: true
+    host: minio.mynet
+    ingressClassName: traefik
+    labels: {}
+    path: /
+    pathType: Prefix
+    tls: []
+    service:
+      port: 443
+  console:
+    annotations:
+      cert-manager.io/cluster-issuer: vault-pki-mynet
+      traefik.ingress.kubernetes.io/service.serversscheme: https
+      traefik.ingress.kubernetes.io/service.serverstransport.insecureSkipVerify: 'true'
+    enabled: true
+    host: minio-console.mynet
+    ingressClassName: traefik
+    labels: {}
+    path: /
+    pathType: Prefix
+    tls:
+      - hosts:
+          - minio-console.mynet
+        secretName: minio-console-tls
+    service:
+      name: minio-tenant-console
+      port:
+        name: https-console
+tenant:
+  additionalVolumeMounts: []
+  additionalVolumes: []
+  buckets: []
+  certificate:
+    certConfig: {}
+    externalCaCertSecret: []
+    externalCertSecret: []
+    requestAutoCert: false
+  configSecret:
+    name: myminio-env-configuration
+    existingSecret: true
+  env: []
+  envfrom:
+    - secretRef:
+        name: minio-tenant-secret
+  exposeServices:
+    console: true
+    minio: true
+  features:
+    bucketDNS: false
+    domains: {}
+    enableSFTP: false
+  image:
+    pullPolicy: IfNotPresent
+    repository: quay.io/minio/minio
+    tag: RELEASE.2025-04-08T15-41-24Z
+  imagePullSecret: {}
+  initContainers: []
+  lifecycle: {}
+  liveness: {}
+  logging: {}
+  metrics:
+    enabled: true
+    port: 9000
+    protocol: http
+  mountPath: /export
+  name: minio-tenant
+  podManagementPolicy: Parallel
+  pools:
+    - affinity: {}
+      annotations: {}
+      containerSecurityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+            - ALL
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      labels: {}
+      name: pool-0
+      nodeSelector: {}
+      resources: {}
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000
+      servers: 4
+      size: 10Gi
+      storageAnnotations: {}
+      storageLabels: {}
+      tolerations: null
+      topologySpreadConstraints: null
+      volumesPerServer: 4
+      storageClassName: nfs-csi
+  poolsMetadata:
+    annotations: {}
+    labels: {}
+  priorityClassName: ''
+  prometheusOperator: false
+  readiness: {}
+  scheduler: {}
+  serviceAccountName: ''
+  serviceMetadata: {}
+  startup: {}
+  subPath: /data
+  users: []
+global:
+  cattle:
+    systemProjectId: p-jrfqn
+
